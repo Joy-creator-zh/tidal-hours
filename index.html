@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a151d">
+  <meta name="description" content="A quiet coastal space for a one, three or five minute break.">
+  <title>Tidal Hours — A quiet place to pause</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.mjs" type="module"></script>
+</head>
+<body>
+  <header class="masthead frame">
+    <a class="brand" href="./" aria-label="Tidal Hours home">
+      <span class="brand-mark" aria-hidden="true">≋</span> Tidal Hours
+    </a>
+    <a class="mast-link" href="#history">Session history <span aria-hidden="true">↘</span></a>
+  </header>
+  <main class="frame">
+    <div class="workspace">
+      <section class="scene" aria-labelledby="scene-title">
+        <img class="coast" src="./assets/blue-hour.webp" alt="" fetchpriority="high">
+        <div class="scene-copy">
+          <p class="kicker"><span></span> BLUE HOUR / PACIFIC COAST</p>
+          <h1 id="scene-title">Between<br>the tides.</h1>
+          <p>Leave a little room for stillness.</p>
+        </div>
+        <div class="scene-foot">
+          <div class="guide" id="guide" aria-hidden="true">
+            <span class="orbit far"></span><span class="orbit near"></span><span class="orb"></span>
+          </div>
+          <p id="phase">A quiet place to pause</p>
+        </div>
+      </section>
+      <section class="controls" aria-labelledby="session-title">
+        <h2 id="session-title">Your session</h2>
+        <div class="clock"><span id="clock" role="timer" aria-live="off">03:00</span><p id="timer-label">READY WHEN YOU ARE</p></div>
+        <div class="length" role="group" aria-label="Session duration">
+          <button type="button" data-minutes="1" aria-pressed="false">1 min</button>
+          <button type="button" data-minutes="3" aria-pressed="true">3 min</button>
+          <button type="button" data-minutes="5" aria-pressed="false">5 min</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="primary"><span aria-hidden="true">▷</span> Begin session</button>
+          <button type="button" id="reset" hidden>Reset</button>
+        </div>
+        <div class="divider"></div>
+        <label class="sound-title" for="sound">Soundscape</label>
+        <select id="sound">
+          <option value="silent">Silence</option>
+          <option value="ocean">Ocean swell</option>
+          <option value="wind">Coastal wind</option>
+          <option value="rain">Soft rain</option>
+        </select>
+        <label class="volume" for="volume">Volume <input id="volume" type="range" min="0" max="100" value="45" disabled></label>
+        <p class="status" id="status" role="status"></p>
+      </section>
+    </div>
+    <section class="history" id="history" aria-labelledby="history-title">
+      <div><h2 id="history-title">Session history</h2><p id="history-summary">Your completed sessions stay in this browser.</p></div>
+      <ol id="week" class="week" aria-label="Completed sessions by day over the past seven days"></ol>
+    </section>
+  </main>
+  <footer class="frame footer">
+    <span>Tidal Hours</span>
+    <a href="https://github.com/Joy-creator-zh/tidal-hours">Source on GitHub ↗</a>
+  </footer>
+  <noscript><p class="frame">Enable JavaScript to run the timer and soundscape.</p></noscript>
+</body>
+</html>
